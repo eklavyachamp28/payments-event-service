@@ -91,3 +91,7 @@ src/main/resources/db/migration   Flyway schema
 - [ ] Refund flow (`PaymentRefundRequested` → compensating ledger lines)
 - [ ] Prometheus metrics for settlement latency and DLT volume
 - [ ] Helm chart for Kubernetes deployment
+
+## Retry a payment request
+
+Keep the same `Idempotency-Key` when retrying the same logical payment after a timeout. The service returns the original payment for a previously accepted key, so use a new key for a different payment, even if only the amount changes. The header must contain 1–128 characters. Consumers can poll the payment URL by its returned ID to observe settlement.
