@@ -95,3 +95,7 @@ src/main/resources/db/migration   Flyway schema
 ## Retry a payment request
 
 Keep the same `Idempotency-Key` when retrying the same logical payment after a timeout. The service returns the original payment for a previously accepted key, so use a new key for a different payment, even if only the amount changes. The header must contain 1–128 characters. Consumers can poll the payment URL by its returned ID to observe settlement.
+
+## Kafka address in local development
+
+Kafka clients running on the host connect to `localhost:29092`. The Compose backend uses `kafka:9092` on the Docker network. Use the host address when running a client from your shell and the Docker address for services on the Compose network.
