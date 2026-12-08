@@ -99,3 +99,7 @@ Keep the same `Idempotency-Key` when retrying the same logical payment after a t
 ## Kafka address in local development
 
 Kafka clients running on the host connect to `localhost:29092`. The Compose backend uses `kafka:9092` on the Docker network. Use the host address when running a client from your shell and the Docker address for services on the Compose network.
+
+## Polling for settlement
+
+A successful new payment returns HTTP 201 and a relative `Location` header for `GET /api/payments/{id}`. Poll that URL to observe settlement after accepting a payment. A replay returns HTTP 200 and the original payment ID in the response body.
