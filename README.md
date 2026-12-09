@@ -103,3 +103,7 @@ Kafka clients running on the host connect to `localhost:29092`. The Compose back
 ## Polling for settlement
 
 A successful new payment returns HTTP 201 and a relative `Location` header for `GET /api/payments/{id}`. Poll that URL to observe settlement after accepting a payment. A replay returns HTTP 200 and the original payment ID in the response body.
+
+## Running the backend from the host
+
+If Kafka is running through Compose and the Spring process is running directly on the host, set `KAFKA_BOOTSTRAP=localhost:29092` when starting the backend. The standalone application's default is `localhost:9092`; Compose overrides it for containers.
