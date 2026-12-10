@@ -107,3 +107,7 @@ A successful new payment returns HTTP 201 and a relative `Location` header for `
 ## Running the backend from the host
 
 If Kafka is running through Compose and the Spring process is running directly on the host, set `KAFKA_BOOTSTRAP=localhost:29092` when starting the backend. The standalone application's default is `localhost:9092`; Compose overrides it for containers.
+
+## Inspecting failed settlement events
+
+From the local Compose stack, inspect records routed to the dead-letter topic with `docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic payments.initiated.DLT --from-beginning --timeout-ms 5000`. This reads the topic without replaying the events to the settlement consumer.
