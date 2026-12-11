@@ -111,3 +111,7 @@ If Kafka is running through Compose and the Spring process is running directly o
 ## Inspecting failed settlement events
 
 From the local Compose stack, inspect records routed to the dead-letter topic with `docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic payments.initiated.DLT --from-beginning --timeout-ms 5000`. This reads the topic without replaying the events to the settlement consumer.
+
+## Database migrations
+
+Flyway applies the initial schema on startup. The migration creates the payments, ledger entries, and processed-event tables. If the backend fails before serving requests, check the PostgreSQL connection and Flyway startup logs before testing the payment API.
