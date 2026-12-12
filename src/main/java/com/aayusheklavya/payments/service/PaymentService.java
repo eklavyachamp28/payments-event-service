@@ -43,7 +43,7 @@ public class PaymentService {
         }
 
         Payment payment = Payment.initiate(idempotencyKey, request.merchantId(), request.customerId(),
-                request.amount(), request.currency().toUpperCase());
+                request.amount(), request.currency().toUpperCase(java.util.Locale.ROOT));
         try {
             payment = payments.saveAndFlush(payment);
         } catch (DataIntegrityViolationException race) {
