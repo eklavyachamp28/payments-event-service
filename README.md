@@ -115,3 +115,7 @@ From the local Compose stack, inspect records routed to the dead-letter topic wi
 ## Database migrations
 
 Flyway applies the initial schema on startup. The migration creates the payments, ledger entries, and processed-event tables. If the backend fails before serving requests, check the PostgreSQL connection and Flyway startup logs before testing the payment API.
+
+## Payment request validation
+
+The amount must be at least 0.01, with no more than 15 integer digits and four fractional digits. The currency field accepts three ASCII letters and is stored in uppercase. The API checks the format of the currency code; callers should supply a valid ISO 4217 code.
