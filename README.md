@@ -121,3 +121,5 @@ Flyway applies the initial schema on startup. The migration creates the payments
 The amount must be at least 0.01, with no more than 15 integer digits and four fractional digits. The currency field accepts three ASCII letters and is stored in uppercase. The API checks the format of the currency code; callers should supply a valid ISO 4217 code.
 
 The settlement polling endpoint returns HTTP 404 for an unknown payment ID. Use the ID returned when the payment was accepted, including when a retry returns the original payment.
+
+Settlement writes two ledger entries for the payment amount and currency: a debit for the customer and a credit for the merchant. For reconciliation checks, compare both sides using the payment ID and currency.
